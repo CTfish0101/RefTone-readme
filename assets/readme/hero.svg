@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">RefTone · 以窗口为取景框的 Windows 置顶明度与色彩分析浮窗</title>
+  <desc id="heroDesc">RefTone 标题区。左侧为黑灰白三阶圆角徽标与产品简介，右侧为阶梯机身界面示意：左侧取景窗显示三调构图，右侧显示三调数值翻牌与直方图，底部排列快门、定格指示灯、滤镜视窗与拨动开关。</desc>
+
+  <defs>
+    <!-- 官方品牌标记渐变（内联自 reftone-mark.svg，按 104/128 缩放） -->
+    <linearGradient id="rtBase" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#3B404C"/>
+      <stop offset="1" stop-color="#191C23"/>
+    </linearGradient>
+    <linearGradient id="rtBlack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0D11"/>
+      <stop offset="1" stop-color="#181B22"/>
+    </linearGradient>
+    <linearGradient id="rtGray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A4ACB9"/>
+      <stop offset="1" stop-color="#757D8B"/>
+    </linearGradient>
+    <linearGradient id="rtWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4EAF3"/>
+    </linearGradient>
+
+    <!-- 相机机身与快门渐变 -->
+    <linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B303A"/>
+      <stop offset="1" stop-color="#1C2027"/>
+    </linearGradient>
+    <linearGradient id="camBevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B414E"/>
+      <stop offset="1" stop-color="#262B34"/>
+    </linearGradient>
+    <linearGradient id="camChin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22262E"/>
+      <stop offset="1" stop-color="#161920"/>
+    </linearGradient>
+    <radialGradient id="shutterRed" cx="38%" cy="32%" r="65%">
+      <stop offset="0" stop-color="#FF6B60"/>
+      <stop offset="55" stop-color="#E0382C"/>
+      <stop offset="100%" stop-color="#9E1E16"/>
+    </radialGradient>
+    <clipPath id="vfClip">
+      <rect x="776" y="72" width="194" height="148" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- 画布底盘 -->
+  <rect width="1200" height="360" rx="28" fill="#F5F6F8"/>
+  <rect x="1" y="1" width="1198" height="358" rx="27" fill="none" stroke="#E4E7ED" stroke-width="1.5"/>
+
+  <!-- 左侧：官方品牌徽标（104×104） -->
+  <g id="brand-lockup" transform="translate(60 92) scale(0.8125)">
+    <rect width="128" height="128" rx="34" fill="url(#rtBase)"/>
+    <rect x=".75" y=".75" width="126.5" height="126.5" rx="33.25" fill="none"
+          stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.5"/>
+    <rect x="25" y="27" width="22" height="74" rx="7" fill="url(#rtBlack)"
+          stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1"/>
+    <rect x="53" y="27" width="22" height="74" rx="7" fill="url(#rtGray)"
+          stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1"/>
+    <rect x="81" y="27" width="22" height="74" rx="7" fill="url(#rtWhite)"
+          stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1"/>
+  </g>
+
+  <!-- 左侧：标题与平实说明 -->
+  <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="192" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="18" letter-spacing="1.6" fill="#5C6573">WINDOWS 10 / 11  ·  纯本地运行  ·  约 2 MB</text>
+    <text x="190" y="176" font-size="82" font-weight="700" letter-spacing="-1.6" fill="#14171D">RefTone</text>
+    <text x="192" y="226" font-size="27" font-weight="600" fill="#14171D">桌面置顶明度与色彩实时分析浮窗</text>
+    <text x="192" y="266" font-size="20" fill="#5C6573">以窗口为取景框，实时查看屏幕区域的黑白灰与色彩结构。</text>
+  </g>
+
+  <!-- 右侧：RefTone 阶梯机身界面示意 -->
+  <g id="camera-proof">
+    <rect x="752" y="278" width="388" height="22" rx="11" fill="#D5DBE5" opacity="0.65"/>
+
+    <!-- 上半收肩机身 -->
+    <path d="M776 52 H1116 A16 16 0 0 1 1132 68 V228 H760 V68 A16 16 0 0 1 776 52 Z"
+          fill="url(#camBody)" stroke="#111318" stroke-width="1.5"/>
+
+    <!-- 顶部居中三阶品牌色标（黑/灰/白） -->
+    <rect x="928" y="52" width="12" height="5" fill="#0B0D11"/>
+    <rect x="940" y="52" width="12" height="5" fill="#8C94A3"/>
+    <rect x="952" y="52" width="12" height="5" fill="#F2F4F8"/>
+
+    <!-- 左侧取景窗 -->
+    <g clip-path="url(#vfClip)">
+      <rect x="776" y="72" width="194" height="148" fill="#14161B"/>
+      <rect x="776" y="72" width="194" height="92" fill="#8C93A0"/>
+      <path d="M776 164 L970 164 L970 220 L776 220 Z" fill="#2A2E37"/>
+      <circle cx="852" cy="144" r="38" fill="#E8ECF2"/>
+      <path d="M852 106 A38 38 0 0 1 852 182 A22 38 0 0 0 852 106 Z" fill="#6D7482"/>
+      <polygon points="894,174 934,116 958,174" fill="#15181F"/>
+      <polygon points="894,174 924,132 936,174" fill="#B5BCC8"/>
+      <path d="M786 88 V82 H792 M960 88 V82 H954 M786 204 V210 H792 M960 204 V210 H954"
+            fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+    </g>
+    <rect x="776" y="72" width="194" height="148" rx="10" fill="none" stroke="#3F4654" stroke-width="1.5"/>
+
+    <!-- 取景窗左上滤镜状态胶囊 -->
+    <rect x="786" y="82" width="68" height="24" rx="12" fill="#111318" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <circle cx="799" cy="94" r="3.5" fill="#3BD16F"/>
+    <text x="808" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="13" font-weight="600" fill="#F2F4F8">三调 2</text>
+
+    <!-- 右侧机械翻牌数据区 -->
+    <g id="split-flaps" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <circle cx="991" cy="86" r="4.5" fill="#111318" stroke="#6B7382" stroke-width="1.2"/>
+      <rect x="1003" y="73" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <rect x="1024" y="73" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <rect x="1045" y="73" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <line x1="1003" y1="85.5" x2="1063" y2="85.5" stroke="#000000" stroke-width="1.2"/>
+      <text x="1012" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">2</text>
+      <text x="1033" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">5</text>
+      <text x="1054" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">%</text>
+      <text x="1072" y="91" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#9AA3B2">黑</text>
+
+      <circle cx="991" cy="118" r="4.5" fill="#8C94A3"/>
+      <rect x="1003" y="105" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <rect x="1024" y="105" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <rect x="1045" y="105" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <line x1="1003" y1="117.5" x2="1063" y2="117.5" stroke="#000000" stroke-width="1.2"/>
+      <text x="1012" y="123" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">5</text>
+      <text x="1033" y="123" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">1</text>
+      <text x="1054" y="123" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">%</text>
+      <text x="1072" y="123" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#9AA3B2">灰</text>
+
+      <circle cx="991" cy="150" r="4.5" fill="#F2F4F8"/>
+      <rect x="1003" y="137" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <rect x="1024" y="137" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <rect x="1045" y="137" width="18" height="25" rx="3" fill="#12151B" stroke="#343A46"/>
+      <line x1="1003" y1="149.5" x2="1063" y2="149.5" stroke="#000000" stroke-width="1.2"/>
+      <text x="1012" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">2</text>
+      <text x="1033" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">4</text>
+      <text x="1054" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="#E8ECF2">%</text>
+      <text x="1072" y="155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#9AA3B2">白</text>
+    </g>
+
+    <!-- 右下直方图副屏 -->
+    <rect x="984" y="172" width="134" height="48" rx="6" fill="#0B0D11" stroke="#39404E" stroke-width="1.2"/>
+    <g fill="#B8C1D0">
+      <rect x="992" y="206" width="6" height="8" rx="1" fill="#5D6472"/>
+      <rect x="1001" y="198" width="6" height="16" rx="1" fill="#6F7787"/>
+      <rect x="1010" y="192" width="6" height="22" rx="1" fill="#8A92A2"/>
+      <rect x="1019" y="185" width="6" height="29" rx="1" fill="#A5AEBE"/>
+      <rect x="1028" y="182" width="6" height="32" rx="1" fill="#C4CCD8"/>
+      <rect x="1037" y="187" width="6" height="27" rx="1" fill="#C4CCD8"/>
+      <rect x="1046" y="180" width="6" height="34" rx="1" fill="#DCE2EC"/>
+      <rect x="1055" y="184" width="6" height="30" rx="1" fill="#DCE2EC"/>
+      <rect x="1064" y="190" width="6" height="24" rx="1" fill="#C4CCD8"/>
+      <rect x="1073" y="195" width="6" height="19" rx="1" fill="#DCE2EC"/>
+      <rect x="1082" y="188" width="6" height="26" rx="1" fill="#EEF2F8"/>
+      <rect x="1091" y="196" width="6" height="18" rx="1" fill="#EEF2F8"/>
+      <rect x="1100" y="203" width="6" height="11" rx="1" fill="#FFFFFF"/>
+    </g>
+    <line x1="1017" y1="175" x2="1017" y2="217" stroke="#E06C5A" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <line x1="1079" y1="175" x2="1079" y2="217" stroke="#5CE08A" stroke-width="1.2" stroke-dasharray="2,2"/>
+
+    <!-- 梯形斜切分模线 -->
+    <polygon points="760,228 1132,228 1144,240 748,240" fill="url(#camBevel)" stroke="#111318" stroke-width="1.2"/>
+    <line x1="750" y1="240" x2="1142" y2="240" stroke="#535B6B" stroke-width="1"/>
+
+    <!-- 下半宽底座控制区 -->
+    <path d="M748 240 H1144 V276 A14 14 0 0 1 1130 290 H762 A14 14 0 0 1 748 276 Z"
+          fill="url(#camChin)" stroke="#111318" stroke-width="1.5"/>
+
+    <!-- 红色快门键 -->
+    <circle cx="778" cy="264" r="14" fill="#0F1116" stroke="#454C5A" stroke-width="1.2"/>
+    <circle cx="778" cy="264" r="11" fill="url(#shutterRed)"/>
+    <ellipse cx="775" cy="259" rx="5" ry="2.6" fill="#FFFFFF" fill-opacity="0.38"/>
+
+    <!-- 分隔线 + 定格圆钮 -->
+    <line x1="802" y1="254" x2="802" y2="274" stroke="#39404E" stroke-width="1.2"/>
+    <circle cx="822" cy="264" r="11" fill="#2A2F39" stroke="#4A5262" stroke-width="1.2"/>
+    <circle cx="822" cy="264" r="4" fill="#3BD16F"/>
+
+    <!-- 参数视窗 + 滚花拨轮 -->
+    <rect x="850" y="252" width="88" height="24" rx="6" fill="#0D0F14" stroke="#3E4554" stroke-width="1.2"/>
+    <text x="894" y="269" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+          font-size="14" font-weight="600" fill="#E8ECF2">三调 2</text>
+    <rect x="944" y="252" width="14" height="24" rx="4" fill="#353B47" stroke="#12151B"/>
+    <line x1="946" y1="257" x2="956" y2="257" stroke="#5B6475" stroke-width="1.2"/>
+    <line x1="946" y1="262" x2="956" y2="262" stroke="#5B6475" stroke-width="1.2"/>
+    <line x1="946" y1="267" x2="956" y2="267" stroke="#5B6475" stroke-width="1.2"/>
+    <line x1="946" y1="272" x2="956" y2="272" stroke="#5B6475" stroke-width="1.2"/>
+
+    <!-- 三枚拨动开关 -->
+    <rect x="980" y="256" width="32" height="16" rx="8" fill="#101318" stroke="#3E4554"/>
+    <circle cx="1003" cy="264" r="6" fill="#E4E8F0"/>
+    <rect x="1024" y="256" width="32" height="16" rx="8" fill="#101318" stroke="#3E4554"/>
+    <circle cx="1033" cy="264" r="6" fill="#8C94A3"/>
+    <rect x="1068" y="256" width="32" height="16" rx="8" fill="#101318" stroke="#3E4554"/>
+    <circle cx="1077" cy="264" r="6" fill="#8C94A3"/>
+
+    <!-- 底部出片槽口 -->
+    <rect x="852" y="283" width="188" height="4" rx="2" fill="#090B0E"/>
+  </g>
+
+  <!-- 右下简短注脚 -->
+  <text x="946" y="324" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="18" fill="#5C6573">5 种滤镜 · 三调统计 · 点击穿透 · 定格截图</text>
+</svg>

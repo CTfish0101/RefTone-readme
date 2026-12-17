@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="capTitle capDesc">
+  <title id="capTitle">RefTone 主要功能概览</title>
+  <desc id="capDesc">六项功能说明：透镜与固定框选、5 种观察滤镜、三调统计与直方图、点击穿透与紧凑模式、定格与出片截图、剪贴板优先与本地运行。</desc>
+
+  <!-- 画布底盘 -->
+  <rect width="1200" height="460" rx="24" fill="#F5F6F8"/>
+  <rect x="1" y="1" width="1198" height="458" rx="23" fill="none" stroke="#E4E7ED" stroke-width="1.5"/>
+
+  <!-- 顶部标题行 -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="54" font-size="24" font-weight="700" fill="#14171D">主要功能</text>
+    <text x="164" y="54" font-size="18" fill="#5C6573">基于 Windows Graphics Capture 与 Rust 本地分析，不联网运行</text>
+    <!-- 右上黑/灰/白三阶色标 -->
+    <rect x="1084" y="38" width="20" height="10" rx="2" fill="#14171D"/>
+    <rect x="1108" y="38" width="20" height="10" rx="2" fill="#8C94A3"/>
+    <rect x="1132" y="38" width="20" height="10" rx="2" fill="#FFFFFF" stroke="#CFD5DF" stroke-width="1.2"/>
+  </g>
+
+  <!-- 2×3 能力卡片网格 -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- 卡片 1 -->
+    <g transform="translate(48 80)">
+      <rect width="352" height="164" rx="16" fill="#FFFFFF" stroke="#E2E6EE" stroke-width="1.5"/>
+      <rect x="24" y="24" width="36" height="36" rx="9" fill="#1E222A"/>
+      <path d="M32 37 V32 H37 M52 37 V32 H47 M32 47 V52 H37 M52 47 V52 H47"
+            fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <text x="74" y="49" font-size="22" font-weight="700" fill="#14171D">透镜与固定框选</text>
+      <text x="24" y="92" font-size="18" fill="#46505E">窗口本身作为取景框，开启系统级</text>
+      <text x="24" y="120" font-size="18" fill="#46505E">自排除采集下方画面；也可框选固</text>
+      <text x="24" y="148" font-size="18" fill="#46505E">定区域，适配多屏与高 DPI 缩放。</text>
+    </g>
+
+    <!-- 卡片 2 -->
+    <g transform="translate(424 80)">
+      <rect width="352" height="164" rx="16" fill="#FFFFFF" stroke="#E2E6EE" stroke-width="1.5"/>
+      <rect x="24" y="24" width="36" height="36" rx="9" fill="#1E222A"/>
+      <rect x="30" y="31" width="6" height="22" rx="1.5" fill="#0B0D11" stroke="#5A6270" stroke-width="0.8"/>
+      <rect x="39" y="31" width="6" height="22" rx="1.5" fill="#929AA8"/>
+      <rect x="48" y="31" width="6" height="22" rx="1.5" fill="#FFFFFF"/>
+      <text x="74" y="49" font-size="22" font-weight="700" fill="#14171D">5 种观察滤镜</text>
+      <text x="24" y="92" font-size="18" fill="#46505E">提供去色、三调、二值、反色与对</text>
+      <text x="24" y="120" font-size="18" fill="#46505E">比度拉伸，支持拨轮或数字键切换，</text>
+      <text x="24" y="148" font-size="18" fill="#46505E">可在直方图上直接拖拽黑/白阈值。</text>
+    </g>
+
+    <!-- 卡片 3 -->
+    <g transform="translate(800 80)">
+      <rect width="352" height="164" rx="16" fill="#FFFFFF" stroke="#E2E6EE" stroke-width="1.5"/>
+      <rect x="24" y="24" width="36" height="36" rx="9" fill="#1E222A"/>
+      <rect x="31" y="30" width="22" height="24" rx="3" fill="#111318" stroke="#6F7787" stroke-width="1.2"/>
+      <line x1="31" y1="42" x2="53" y2="42" stroke="#5A6270" stroke-width="1.2"/>
+      <text x="42" y="48" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+      <text x="74" y="49" font-size="22" font-weight="700" fill="#14171D">三调统计与直方图</text>
+      <text x="24" y="92" font-size="18" fill="#46505E">实时统计黑/灰/白占比、消色与高</text>
+      <text x="24" y="120" font-size="18" fill="#46505E">饱和比例，对照三调参考配比显示</text>
+      <text x="24" y="148" font-size="18" fill="#46505E">偏差值，附带实时像素明度直方图。</text>
+    </g>
+
+    <!-- 卡片 4 -->
+    <g transform="translate(48 268)">
+      <rect width="352" height="164" rx="16" fill="#FFFFFF" stroke="#E2E6EE" stroke-width="1.5"/>
+      <rect x="24" y="24" width="36" height="36" rx="9" fill="#1E222A"/>
+      <rect x="29" y="35" width="26" height="14" rx="7" fill="#3B414E"/>
+      <circle cx="48" cy="42" r="5" fill="#FFFFFF"/>
+      <text x="74" y="49" font-size="22" font-weight="700" fill="#14171D">点击穿透与紧凑模式</text>
+      <text x="24" y="92" font-size="18" fill="#46505E">开启穿透后鼠标操作直接落入下层</text>
+      <text x="24" y="120" font-size="18" fill="#46505E">软件，支持中键拖移与全局热键；</text>
+      <text x="24" y="148" font-size="18" fill="#46505E">紧凑模式可手动收起或展开数据区。</text>
+    </g>
+
+    <!-- 卡片 5 -->
+    <g transform="translate(424 268)">
+      <rect width="352" height="164" rx="16" fill="#FFFFFF" stroke="#E2E6EE" stroke-width="1.5"/>
+      <rect x="24" y="24" width="36" height="36" rx="9" fill="#1E222A"/>
+      <circle cx="42" cy="42" r="9.5" fill="#E0382C"/>
+      <circle cx="39.5" cy="39.5" r="2.8" fill="#FFFFFF" fill-opacity="0.45"/>
+      <text x="74" y="49" font-size="22" font-weight="700" fill="#14171D">定格与出片截图</text>
+      <text x="24" y="92" font-size="18" fill="#46505E">按 F 定格当前画面，临时取消自排</text>
+      <text x="24" y="120" font-size="18" fill="#46505E">除供外部录屏或截图；按 S 触发底</text>
+      <text x="24" y="148" font-size="18" fill="#46505E">部独立透明出片窗输出滤镜截图。</text>
+    </g>
+
+    <!-- 卡片 6 -->
+    <g transform="translate(800 268)">
+      <rect width="352" height="164" rx="16" fill="#FFFFFF" stroke="#E2E6EE" stroke-width="1.5"/>
+      <rect x="24" y="24" width="36" height="36" rx="9" fill="#1E222A"/>
+      <rect x="31" y="31" width="22" height="22" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="42" cy="42" r="4" fill="#3BD16F"/>
+      <text x="74" y="49" font-size="22" font-weight="700" fill="#14171D">剪贴板优先与本地运行</text>
+      <text x="24" y="92" font-size="18" fill="#46505E">截图默认仅写入系统剪贴板，在相</text>
+      <text x="24" y="120" font-size="18" fill="#46505E">纸卡片上指定目录后自动保存 PNG；</text>
+      <text x="24" y="148" font-size="18" fill="#46505E">Tauri + Rust 构建，安装包约 2 MB。</text>
+    </g>
+  </g>
+</svg>
